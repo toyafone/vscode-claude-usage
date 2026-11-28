@@ -74,4 +74,4 @@ Run **Claude Usage: Refresh Now** from the Command Palette (`Ctrl+Shift+P` / `Cm
 
 ## Development
 
-See [docs/architecture.md](docs/architecture.md) for how the extension is structured and why. Press `F5` to start an Extension Development Host, and run `npm test` to run the tests.
+See [docs/architecture.md](docs/architecture.md) for how the extension is structured and why. Press `F5` to start an Extension Development Host, and run `npm test` to run the tests. See [docs/releasing.md](docs/releasing.md) for how to make a release.
