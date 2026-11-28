@@ -1,6 +1,6 @@
 # Change Log
 
-## [1.1.0] - 2026-11-25
+## [1.1.0] - 2026-11-28
 
 ### Added
 - Subscription mode now works on macOS: credentials are read from the Keychain (item `Claude Code-credentials`), falling back to `~/.claude/.credentials.json`
