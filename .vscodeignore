@@ -11,3 +11,5 @@ mise.toml
 **/*.map
 **/*.ts
 **/.vscode-test.*
+docs/**
+.github/**
