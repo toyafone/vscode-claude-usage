@@ -11,6 +11,11 @@ jobs:
   release:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # The tag name is user input (a tag name may contain characters such as
+    # $ ( ) ; |). In `run` steps, refer to it only through the shell variable
+    # $GITHUB_REF_NAME. Do not put ${{ github.ref_name }} inside a `run` step: it
+    # would be pasted into the script and run as a shell command. If a step needs
+    # the value in another form, pass it through `env:` (that is safe).
     steps:
       - uses: actions/checkout@v7
         with:
@@ -40,11 +45,18 @@ jobs:
           awk -v v="$v" '$0 ~ "^## \\["v"\\]" {f=1; next} /^## \[/ {f=0} f' CHANGELOG.md > notes.md
           [ -s notes.md ] || { echo "No CHANGELOG section for $v"; exit 1; }
 
+      # Keep this check right before the release is created, not at the top. That
+      # way every earlier step can still be tried on a commit that is not on main
+      # yet (push a tag on a branch: it should stop here and create no release).
       - name: Check the tagged commit is on main
         run: |
           git merge-base --is-ancestor HEAD origin/main \
             || { echo "$GITHUB_REF_NAME is not on main"; exit 1; }
 
+      # --verify-tag makes this fail when the tag does not exist. Without it, gh
+      # creates the missing tag from the head of main, so the tag can point at a
+      # different commit than the one the VSIX was built from (for example, when
+      # this workflow is re-run after the tag was deleted).
       - name: Create the GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
